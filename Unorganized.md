@@ -1,7 +1,7 @@
 Thoughts and Ideas
 ------------------
 
-The Vagrant box should never touch the subutai.yaml file. It should not write it out. If some values need to be stored or reported then they can be dumped into a different YAML file like status.yaml. This should probably go into the right place in the dot.vagrant hidden directory which vagrant will be cleared out on `vagrant destroy`.
+The Vagrant box should never touch the subutai.yaml file. It should not write it out. If some values need to be stored or reported then they can be dumped into a different YAML file like status.yaml. This should probably go into the right place in the dot.vagrant hidden directory which vagrant will be cleared out on `vagrant destroy`. This way we can avoid the situation of users and vagrant changing things and everything gets jumbled up.
 
 Need to consider the lifecycle here very carefully when dealing with mac addresses in the bridged box only. Don't mess with the mac address in the natted (private) box. Maybe we need better names for these for people to understand like private vs. public or perhaps something more specific like privnet vs. publnet, or even spell it all out with private_net vs. public_net? What looks better and makes more sense?
 
@@ -15,5 +15,6 @@ Need to consider the lifecycle here very carefully when dealing with mac address
 * subutai/private_nat subutai/public_lan
 * subutai/private_nat subutai/public_bridged
 * subutai/innat       subutai/onlan
+* subutai/in_nat      subutai/on_lan
 
-
+Might be good to add an optional section to the name path component to indicate additional configuration values. This goes only so far though since we cannot possibly embed every configuration parameter this way. Might not even be worth it? It looks like it will cause more headaches than it will solve.
