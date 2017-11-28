@@ -31,9 +31,10 @@ Once these are satisfied then you can do stuff for the developers, testers, and 
   * subutai/bridged 
 * Launch a browser to the console URL after provisioning: fuck the links. Let the Subutai Console walk the user through getting his shit together by requiring it to get into the console. See issue for this [here](https://github.com/subutai-io/base/issues/2155).
 
-The all smart defaults can be overridden by layout overrides. If layout overrides are active, meaning the directory structure is being observed, then user overrides cannot override them. The layout structure configuration is authoritative. So when layout overrides are active, user overrides only apply to only non-layout configuration parameters:
+### Precedence and Authoritative Values
 
-* subutaiEnv
-* subutaiPeer  
+All parameters have smart defaults. These are automatically set in a hash on startup. Next, if present a user subutai.yaml file is loaded and any configuration parameter values present in it override the smart defaults in the hash. Lastly, the configuration by directory layout is used to apply the final set of overrides. 
 
-Each source is accessed to overwrite the configuration settings of the one before it. The Smart Defaults are set first, then if the Layout Overrides are enabled with the proper directory structure then they override the Smart Defaults. Finally, an explicit configuration can be specified by the user to override "some" of the values minus those used by 
+Being the last to override values, the configuration by directory layout has the last word and is the authoritative configuration source. This is purposely done because the location of the Vagrantfile, and the VM configuration managed by vagrant cannot easily be changed. 
+
+Configuration by layout and by subutai.yaml file is great for automation, developers, testers and project contributor. It will not be used by the average user.
