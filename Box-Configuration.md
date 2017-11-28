@@ -1,0 +1,36 @@
+Configuration Overrides and Precedence
+--------------------------------------
+
+The Packer generated Subutai Vagrant boxes use the following configuration information sources:
+
+1. **Smart Defaults**: defaults values for parameters based on most common user use cases
+2. **Layout Overrides**: overrides based on the directory path component names leading to the Vagrantfile
+3. **User Overrides**: overrides specified by users in a subutai.yaml file
+
+### Rules of Thumb
+
+KISS: Keep it simple stupid!
+
+* We **MUST** make the most common user use case uber easy, **NOT** the developers.
+* Users are not going to be using the dev and master environments. 
+* Users can and will install anywhere without following a convention.
+* Nat configurations will always work regardless of the LAN environment.
+* Most users want a peer to try out the product.
+* Don't talk show! Instead of directions guide the user.
+
+Once these are satisfied then you can do stuff for the developers, testers, and project contributors. With these in mind we do the following:
+
+* Always provision a production peer, with the management console, by default. If users know what a resource host is and want to create one and add it to a peer, then they can use one of the configuration mechanisms.
+* Other environments are for developers, testers, and contributors so they can use one of the configuration mechanisms.
+* Configuration by directory layout mechanisms might work for developers, testers, and automation tools but they will not work for users so do not expose them to it. Users will not follow conventions.
+* Go with NAT as the default. Name box explicitly:
+  * subutai/natted (no more nobridge negation)
+  * subutai/bridged 
+* Launch a browser to the console URL after provisioning: fuck the links. Let the Subutai Console walk the user through getting his shit together by requiring it to get into the console. See issue for this [here](https://github.com/subutai-io/base/issues/2155).
+
+The all smart defaults can be overridden by layout overrides. If layout overrides are active, meaning the directory structure is being observed, then user overrides cannot override them. The layout structure configuration is authoritative. So when layout overrides are active, user overrides only apply to only non-layout configuration parameters:
+
+* subutaiEnv
+* subutaiPeer  
+
+Each source is accessed to overwrite the configuration settings of the one before it. The Smart Defaults are set first, then if the Layout Overrides are enabled with the proper directory structure then they override the Smart Defaults. Finally, an explicit configuration can be specified by the user to override "some" of the values minus those used by 
