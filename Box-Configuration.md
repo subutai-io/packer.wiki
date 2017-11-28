@@ -17,6 +17,9 @@ KISS: Keep it simple stupid!
 * Nat configurations will always work regardless of the LAN environment.
 * Most users want a peer to try out the product.
 * Don't talk show! Instead of directions guide the user.
+* Go simple to complex, as we go from common to obscure.
+
+### Direct Approaches from Rules
 
 Once these are satisfied then you can do stuff for the developers, testers, and project contributors. With these in mind we do the following:
 
