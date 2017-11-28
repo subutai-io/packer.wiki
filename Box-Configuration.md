@@ -4,8 +4,8 @@ Configuration Overrides and Precedence
 The Packer generated Subutai Vagrant boxes use the following configuration information sources:
 
 1. **Smart Defaults**: defaults values for parameters based on most common user use cases
-2. **Layout Overrides**: overrides based on the directory path component names leading to the Vagrantfile
-3. **User Overrides**: overrides specified by users in a subutai.yaml file
+2. **User Overrides**: overrides specified by users in a subutai.yaml file
+3. **Layout Overrides**: overrides based on the directory path component names leading to the Vagrantfile
 
 ### Rules of Thumb
 
