@@ -24,9 +24,9 @@ Once these are satisfied then you can do stuff for the developers, testers, and 
 
 * Always provision a production peer, with the management console, by default. If users know what a resource host is and want to create one and add it to a peer, then they can use one of the configuration mechanisms.
 * Other environments are for developers, testers, and contributors so they can use one of the configuration mechanisms.
-* Go with NAT as the default. Name box explicitly:
-  * subutai/natted (no more nobridge negation)
-  * subutai/bridged 
+* Go with NAT as the default. Name boxes explicitly:
+  * subutai/private_nat
+  * subutai/public_lan
 * Launch a browser to the console URL after provisioning: fuck the links. Let the Subutai Console walk the user through getting his shit together by requiring it to get into the console. See issue for this [here](https://github.com/subutai-io/base/issues/2155).
 
 ### Precedence and Authoritative Values
