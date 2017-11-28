@@ -17,4 +17,4 @@ Need to consider the lifecycle here very carefully when dealing with mac address
 * subutai/innat       subutai/onlan
 * subutai/in_nat      subutai/on_lan
 
-Might be good to add an optional section to the name path component to indicate additional configuration values. This goes only so far though since we cannot possibly embed every configuration parameter this way. Might not even be worth it? It looks like it will cause more headaches than it will solve.
+Might be good to add an optional section to the name path component to indicate additional configuration values. This goes only so far though since we cannot possibly embed every configuration parameter this way. Might not even be worth it? It looks like it will cause more headaches than it will solve. Yup abandoned this approach.
