@@ -1,5 +1,5 @@
-Configuration Overview
-----------------------
+Overview
+--------
 
 The Packer generated Subutai Vagrant boxes use the following configuration sources to parameterize and control the box provisioning processes:
 
@@ -22,28 +22,6 @@ The Packer generated Subutai Vagrant boxes use the following configuration sourc
 | SUBUTAI_MAN_TMPL | null | path | in progress | path to executable hook or management template to provision |
 | APT_PROXY_URL | null | url | in progress | alters apt configuration to use this apt proxy |
 
-### Rules of Thumb
-
-KISS: Keep it simple stupid!
-
-* We **MUST** make the most common user use case uber easy, **NOT** the developers.
-* Users are not going to be using the dev and master environments. 
-* Users can and will install anywhere without following a convention.
-* Nat configurations will always work regardless of the LAN environment.
-* Most users want a peer to try out the product.
-* Don't talk show! Instead of directions guide the user.
-* Go simple to complex, as we go from common to obscure.
-
-### Direct Approaches from Rules
-
-Once these are satisfied then you can do stuff for the developers, testers, and project contributors. With these in mind we do the following:
-
-* Always provision a production peer, with the management console, by default. If users know what a resource host is and want to create one and add it to a peer, then they can use one of the configuration mechanisms.
-* Other environments are for developers, testers, and contributors so they can use one of the configuration mechanisms.
-* Go with NAT as the default. Name boxes explicitly:
-  * subutai/private_nat
-  * subutai/public_lan
-* Launch a browser to the console URL after provisioning: fuck the links. Let the Subutai Console walk the user through getting his shit together by requiring it to get into the console. See issue for this [here](https://github.com/subutai-io/base/issues/2155). **PROBLEM**: DO NOT LAUNCH IF HEADLESS, AND PROVIDE SUPPRESSION PARAMETERS.
 
 ### Precedence and Authoritative Values
 
