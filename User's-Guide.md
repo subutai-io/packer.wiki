@@ -112,6 +112,15 @@ Configuration by `subutai.yaml` or from the CLI is great for automation, develop
 
 Some parameter values are only applied when performing the first `vagrant up` to build the machine. This is the case for parameters like the SUBUTAI_CPU, SUBUTAI_RAM, and SUBUTAI_ENV settings.  
 
+### Internet Slow? Use an apt-proxy!
+
+TODO: Need to build a Subutai Template for this or convert one from Docker Index.
+
+If you're constantly downloading building new machines you should use the project's provided Dockerfile or Vagrantfile to launch an apt package caching proxy service. A Dockerfile and Vagrant file are provided for this in the root of the packer project:
+
+* [Dockerfile](https://github.com/subutai-io/packer/blob/master/cache/Dockerfile)
+* [Vagrantfile](https://github.com/subutai-io/packer/blob/master/cache/Vagrantfile) 
+
 ### Modal Hook Scripts
 
 The hook feature involves two parameters for specifying an alternative snap package or management template. These parameters take a path value and are modal. Modal, meaning they can point to either a non-executable file to upload into the VM or to a hook shell script (*Nix + macOS) or a batch file (Windows) to execute. The hook script returns a single value, the path to the file to upload.
