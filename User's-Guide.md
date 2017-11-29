@@ -42,13 +42,15 @@ All parameters specified on the CLI are the same as those used in the `subutai.y
 | APT_PROXY_URL | null | URL | in progress | alters apt configuration to use this apt-proxy |
 
 
-### Precedence and Authoritative Values
+### Precedence and Use
 
 All parameters have smart defaults. These are automatically set in a hash on startup. Next, if present, a `subutai.yaml` file is loaded. Configuration parameters with non-null values override the smart defaults in the hash. Users can further override these values by specifying overrides on the CLI when invoking Vagrant commands.
 
 Configuration by `subutai.yaml` or from the CLI is great for automation, developers, testers and project contributor. It will most likely not be used by the most common users.
 
-### Hooks
+Some parameter values are only applied when performing the first `vagrant up` to build the machine. This is the case for parameters like the SUBUTAI_CPU, SUBUTAI_RAM, and SUBUTAI_ENV settings.  
+
+### Modal Hook Scripts
 
 The hook feature involves two parameters for specifying an alternative snap package or management template. These parameters take a path value and are modal. Modal, meaning they can point to either a non-executable file to upload into the VM or to a hook shell script (*Nix + macOS) or a batch file (Windows) to execute. The hook script returns a single value, the path to the file to upload.
 
@@ -63,7 +65,7 @@ The two parameters are for replacing the Subutai Snap, and the Subutai Managemen
 
 **NOTE**: When no paths are given to these parameters, the box will still look for an executable script file in the same directory named snap_hook.sh for the SUBUTAI_SNAP. If present it is used. The same process applies to the SUBUTAI_MAN_TMPL. This is to make life easy for developers, testers, and maintainers where you can point to different build configurations with a symbolic link:
 
-```
+```console
 newton:test akarasulu$ ls -l
 total 40
 -rw-r--r--  1 akarasulu  staff  79 Nov 29 05:03 Vagrantfile
