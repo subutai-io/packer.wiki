@@ -145,14 +145,18 @@ This is to make life easy for developers, testers, and maintainers where you can
 
 ```console
 newton:test akarasulu$ ls -l
-total 40
+total 72
 -rw-r--r--  1 akarasulu  staff  79 Nov 29 05:03 Vagrantfile
--rwxr-xr-x  1 akarasulu  staff  80 Nov 30 01:59 bar.sh
--rwxr-xr-x  1 akarasulu  staff  80 Nov 29 10:49 foo.sh
-lrwxr-xr-x  1 akarasulu  staff   3 Nov 30 00:03 snap_hook.sh -> foo.sh
--rw-r--r--  1 akarasulu  staff  81 Nov 29 07:38 subutai.yaml
+-rwxr-xr-x  1 akarasulu  staff  80 Nov 30 01:59 dev.sh
+-rw-r--r--  1 akarasulu  staff  78 Nov 30 03:29 dev.yaml
+-rwxr-xr-x  1 akarasulu  staff  80 Nov 29 10:49 master.sh
+-rw-r--r--  1 akarasulu  staff  78 Nov 30 03:29 master.yaml
+-rwxr-xr-x  1 akarasulu  staff  80 Nov 30 03:29 prod.sh
+-rw-r--r--  1 akarasulu  staff  78 Nov 30 03:29 prod.yaml
+lrwxr-xr-x  1 akarasulu  staff   6 Nov 30 03:28 snap_hook.sh -> dev.sh
+lrwxr-xr-x  1 akarasulu  staff   8 Nov 30 03:29 subutai.yaml -> dev.yaml
 ```
 
-Nothing stops you from using snap_hook.sh as the actual builder script. That is you don't need to use the technique above.
+Nothing stops you from using snap_hook.sh as the actual builder script. That is you don't need to use the technique above. Notice I do the same thing with the subutai.yaml file, pointing it to the configuration I want to use. This is great for devops, ci, and testing.
 
 **WARNING**: You must make sure the environment associated with the alternative snap or management package coincides with the SUBUTAI_ENV setting.
