@@ -27,7 +27,7 @@ Follow directions it prints out to get on the console:
     default: If you forget the url above, just take a look in .vagrant/machines/default/virtualbox/console_port
 ```
 
-The boxes will be available soon (will ping on our Slack) on Vagrantcloud under the [Subutai Account](https://app.vagrantup.com/subutai). There are two boxes:
+The boxes will be available soon (will ping on our Slack) on Vagrantcloud under the [Subutai Account](https://app.vagrantup.com/subutai). The two new boxes to arrive:
 
 | Box | Description |
 | --- | ----------- |
