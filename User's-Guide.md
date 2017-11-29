@@ -63,7 +63,9 @@ The two parameters are for replacing the Subutai Snap, and the Subutai Managemen
 | SUBUTAI_SNAP | snap_hook.[sh|bat]     |
 | SUBUTAI_MAN_TMPL | management_hook.[sh|bat] |
 
-**NOTE**: When no paths are given to these parameters, the box will still look for an executable script file in the same directory named snap_hook.sh for the SUBUTAI_SNAP. If present it is used. The same process applies to the SUBUTAI_MAN_TMPL. This is to make life easy for developers, testers, and maintainers where you can point to different build configurations with a symbolic link:
+**NOTE**: When no paths are given to these parameters, the box will still look for an executable script file in the same directory named snap_hook.sh for the SUBUTAI_SNAP. If present it is used. The same process applies to the SUBUTAI_MAN_TMPL. 
+
+This is to make life easy for developers, testers, and maintainers where you can point to different build configurations with a symbolic link. The snap_hook.sh link can point to any build configuration. Here I switch from foo.sh to bar.sh by changing that symlink:
 
 ```console
 newton:test akarasulu$ ls -l
@@ -74,3 +76,5 @@ total 40
 lrwxr-xr-x  1 akarasulu  staff   3 Nov 30 00:03 snap_hook.sh -> foo.sh
 -rw-r--r--  1 akarasulu  staff  81 Nov 29 07:38 subutai.yaml
 ```
+
+Nothing stops you from using snap_hook.sh as the actual builder script. That is you don't need to use the technique above.
