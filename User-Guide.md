@@ -116,12 +116,11 @@ Some parameter values are only applied when performing the first `vagrant up` to
 
 #### Use a caching apt proxy!
 
-TODO: Need to build a Subutai Template for this or convert one from Docker Index.
-
 If you're constantly downloading building new machines you should use the project's provided Dockerfile or Vagrantfile to launch an apt package caching proxy service. A Dockerfile and Vagrant file is provided for this in the packer project:
 
 * [Dockerfile](https://github.com/subutai-io/packer/blob/master/cache/Dockerfile)
 * [Vagrantfile](https://github.com/subutai-io/packer/blob/master/cache/Vagrantfile) 
+* **TODO**: Build a Subutai Template and Blueprint for apt-cacher-ng.
 
 #### Local CDN Cache Node
 
