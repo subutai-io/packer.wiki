@@ -137,8 +137,8 @@ The two parameters are for replacing the Subutai Snap, and the Subutai Managemen
 
 | Parameter | Default Sibling Hook File | 
 | --------- | ------------------------- |
-| SUBUTAI_SNAP | snap_hook.[sh|bat]     |
-| SUBUTAI_MAN_TMPL | management_hook.[sh|bat] |
+| SUBUTAI_SNAP | snap_hook.[sh\|bat]     |
+| SUBUTAI_MAN_TMPL | management_hook.[sh\|bat] |
 
 **NOTE**: When no paths are given to these parameters, the box will still look for an executable script file in the same directory named snap_hook.sh for the SUBUTAI_SNAP. If present it is used. The same process applies to the SUBUTAI_MAN_TMPL. 
 
