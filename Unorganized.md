@@ -17,4 +17,13 @@ Need to consider the lifecycle here very carefully when dealing with mac address
 * subutai/innat       subutai/onlan
 * subutai/in_nat      subutai/on_lan
 
+### ABANDONED
 Might be good to add an optional section to the name path component to indicate additional configuration values. This goes only so far though since we cannot possibly embed every configuration parameter this way. Might not even be worth it? It looks like it will cause more headaches than it will solve. Yup abandoned this approach.
+
+### Subutai Plugin
+The Vagrantfile should automatically install the Subutai Plugin. We can do this by system command if we have to but other mechanisms also exist. This way we can combine plugin capabilities and ruby utility functions together. But best comes from supporting REST and CLI APIs to further automate Subutai features to build intricate configurations. Some automation ideas:
+
+* Register the Peer with the Hub
+* In Multi-VM configurations register Resource Hosts with a Peer
+* Connect Peers in different networks with each other without the Hub
+
