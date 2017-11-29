@@ -128,18 +128,18 @@ This speeds up package downloads by locally caching them. Soon we'll have boxes 
 
 ### Modal Hook Scripts
 
-The hook feature involves two parameters for specifying an alternative snap package or management template. These parameters take a path value and are modal. Modal, meaning they can point to either a non-executable file to upload into the VM or to a hook shell script (*Nix + macOS) or a batch file (Windows) to execute. The hook script returns a single value, the path to the file to upload.
+The hook feature involves two parameters for specifying an alternative snap package or management template: SUBUTAI_SNAP and SUBUTAI_MAN_TMPL. These parameters have path values and are modal. Modal, meaning they can point to either a non-executable file to upload into the VM or to a hook shell script (*Nix + macOS) or a batch file (Windows) to execute. The hook script returns a single value, the path to the file to upload.
 
-This feature has been put in place to facilitate integration with build systems and to provide developers with the tools they need to test changes to Subutai in isolation. The hook script may fire up a process, VM, or container to build the file that will be provisioned. It may ask Jenkins to build it, wait, then pull down the file to provide it to the Subutai Vagrant box. 
+> This feature has been put in place to facilitate integration with build systems and to provide developers with the tools they need to test changes to Subutai in isolation. The hook script may fire up a process, VM, or container to build the file that will be provisioned. It may ask Jenkins to build it, wait, then pull down the file to provide it to the Subutai Vagrant box. 
 
-The two parameters are for replacing the Subutai Snap, and the Subutai Management Template:
+The two parameters for replacing the Subutai Snap, and the Subutai Management Template will be automatically triggered when the following sibling files to the Vagrantfile are found:
 
 | Parameter | Default Sibling Hook File | 
 | --------- | ------------------------- |
 | SUBUTAI_SNAP | snap_hook.[sh\|bat]     |
 | SUBUTAI_MAN_TMPL | management_hook.[sh\|bat] |
 
-**NOTE**: When no paths are given to these parameters, the box will still look for an executable script file in the same directory named snap_hook.sh for the SUBUTAI_SNAP. If present it is used. The same process applies to the SUBUTAI_MAN_TMPL. 
+So values don't need to be set if these file names are used for hook scripts.
 
 This is to make life easy for developers, testers, and maintainers where you can point to different build configurations with a symbolic link. The snap_hook.sh link can point to any build configuration. Here I switch from foo.sh to bar.sh by changing that symlink:
 
@@ -154,3 +154,5 @@ lrwxr-xr-x  1 akarasulu  staff   3 Nov 30 00:03 snap_hook.sh -> foo.sh
 ```
 
 Nothing stops you from using snap_hook.sh as the actual builder script. That is you don't need to use the technique above.
+
+**WARNING**: You must make sure the environment associated with the alternative snap or management package coincides with the SUBUTAI_ENV setting.
