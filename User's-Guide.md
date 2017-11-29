@@ -16,7 +16,7 @@ vagrant up
 
 Follow directions it prints out to get on the console:
 
-```
+```console
     default: 
     default: SUCCESS: Your peer is up. Welcome to the Horde!
     default: -----------------------------------------------
