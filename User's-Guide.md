@@ -44,6 +44,6 @@ All parameters specified on the CLI are the same as those used in the `subutai.y
 
 ### Precedence and Authoritative Values
 
-All parameters have smart defaults. These are automatically set in a hash on startup. Next, if present a user subutai.yaml file is loaded and any configuration parameter values present in it override the smart defaults in the hash. The configuration by YAML file is used to apply the final set of overrides. 
+All parameters have smart defaults. These are automatically set in a hash on startup. Next, if present, a `subutai.yaml` file is loaded. Configuration parameters with non-null values override the smart defaults in the hash. Users can further override these values by specifying overrides on the CLI when invoking Vagrant commands.
 
-Being the last to override values, the configuration by YAML file has the last word and is the authoritative configuration source. Configuration by subutai.yaml file is great for automation, developers, testers and project contributor. It will most likely not be used by the average user.
+Configuration by `subutai.yaml` or from the CLI is great for automation, developers, testers and project contributor. It will most likely not be used by the most common users.
