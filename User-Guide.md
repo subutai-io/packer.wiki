@@ -3,7 +3,7 @@
 Quick Start
 -----------
 
-Quick start to have a peer in 3-10 minutes:
+Quick start to have a Subutai Peer up in 3-10 minutes:
 
 ```console
 vagrant init subutai/private_nat
