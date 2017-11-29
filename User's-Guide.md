@@ -1,5 +1,25 @@
 **WARNING**: Work in progress! Please help! This document is more of a specification written as the user documentation. Looking for any comments or advice. Please post your suggestions here: https://github.com/subutai-io/packer/issues/1
 
+Supported Providers
+-------------------
+
+| Hypervisor | Status |
+| -------- | ------ |
+| VirtualBox | done |
+| VMware-Fusion | planned |
+| VMware-Desktop | planned |
+| QEMU (libvirt) | planned |
+| Parallels | planned |
+| Hyper-V | thinking about it |
+| vSphere | thinking about it |
+
+| Cloud | Status |
+| ----- | ------ |
+| GCE | planned |
+| OpenStack | planned |
+| AWS | planned |
+| Azure | thinking about it |
+
 Configuration Overview
 ----------------------
 
