@@ -47,3 +47,28 @@ All parameters specified on the CLI are the same as those used in the `subutai.y
 All parameters have smart defaults. These are automatically set in a hash on startup. Next, if present, a `subutai.yaml` file is loaded. Configuration parameters with non-null values override the smart defaults in the hash. Users can further override these values by specifying overrides on the CLI when invoking Vagrant commands.
 
 Configuration by `subutai.yaml` or from the CLI is great for automation, developers, testers and project contributor. It will most likely not be used by the most common users.
+
+### Hooks
+
+The hook feature involves two parameters for specifying an alternative snap package or management template. These parameters take a path value and are modal. Modal, meaning they can point to either a non-executable file to upload into the VM or to a hook shell script (*Nix + macOS) or a batch file (Windows) to execute. The hook script returns a single value, the path to the file to upload.
+
+This feature has been put in place to facilitate integration with build systems and to provide developers with the tools they need to test changes to Subutai in isolation. The hook script may fire up a process, VM, or container to build the file that will be provisioned. It may ask Jenkins to build it, wait, then pull down the file to provide it to the Subutai Vagrant box. 
+
+The two parameters are for replacing the Subutai Snap, and the Subutai Management Template:
+
+| Parameter | Default Sibling Hook File | 
+| --------- | ------------------------- |
+| SUBUTAI_SNAP | snap_hook.[sh|bat]     |
+| SUBUTAI_MAN_TMPL | management_hook.[sh|bat] |
+
+**NOTE**: When no paths are given to these parameters, the box will still look for an executable script file in the same directory named snap_hook.sh for the SUBUTAI_SNAP. If present it is used. The same process applies to the SUBUTAI_MAN_TMPL. This is to make life easy for developers, testers, and maintainers where you can point to different build configurations with a symbolic link:
+
+```
+newton:test akarasulu$ ls -l
+total 40
+-rw-r--r--  1 akarasulu  staff  79 Nov 29 05:03 Vagrantfile
+-rwxr-xr-x  1 akarasulu  staff  80 Nov 30 01:59 bar.sh
+-rwxr-xr-x  1 akarasulu  staff  80 Nov 29 10:49 foo.sh
+lrwxr-xr-x  1 akarasulu  staff   3 Nov 30 00:03 snap_hook.sh -> foo
+-rw-r--r--  1 akarasulu  staff  81 Nov 29 07:38 subutai.yaml
+```
