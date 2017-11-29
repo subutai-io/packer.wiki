@@ -1,5 +1,13 @@
 **WARNING**: Work in progress! Please help! This document is more of a specification written as the user documentation. Looking for any comments or advice. Please post your suggestions here: https://github.com/subutai-io/packer/issues/1
 
+The boxes will be available soon (will ping on our Slack) on Vagrantcloud under the [Subutai Account](https://app.vagrantup.com/subutai). There are two boxes:
+
+| Box | Description |
+| --- | ----------- |
+| subutai/private_nat | This creates a VM in a private natted network. (Recommended) |
+| subutai/public_lan | This creates a VM on the LAN using a bridge. |
+
+
 Provider Box Status
 -------------------
 
