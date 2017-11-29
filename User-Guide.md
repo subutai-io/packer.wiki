@@ -82,7 +82,7 @@ SUBUTAI_RAM: 8192
 
 Here's what an invocation of vagrant up might look like with environment overrides:
 
-```bash
+```console
 SUBUTAI_RAM=768 SUBUTAI_PEER=false vagrant up --provider libvirt
 ```
 
