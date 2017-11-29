@@ -71,6 +71,6 @@ total 40
 -rw-r--r--  1 akarasulu  staff  79 Nov 29 05:03 Vagrantfile
 -rwxr-xr-x  1 akarasulu  staff  80 Nov 30 01:59 bar.sh
 -rwxr-xr-x  1 akarasulu  staff  80 Nov 29 10:49 foo.sh
-lrwxr-xr-x  1 akarasulu  staff   3 Nov 30 00:03 snap_hook.sh -> foo
+lrwxr-xr-x  1 akarasulu  staff   3 Nov 30 00:03 snap_hook.sh -> foo.sh
 -rw-r--r--  1 akarasulu  staff  81 Nov 29 07:38 subutai.yaml
 ```
