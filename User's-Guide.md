@@ -112,14 +112,20 @@ Configuration by `subutai.yaml` or from the CLI is great for automation, develop
 
 Some parameter values are only applied when performing the first `vagrant up` to build the machine. This is the case for parameters like the SUBUTAI_CPU, SUBUTAI_RAM, and SUBUTAI_ENV settings.  
 
-### Internet Slow? Use an apt-proxy!
+### Slow Internet? 
+
+#### Use a caching apt proxy!
 
 TODO: Need to build a Subutai Template for this or convert one from Docker Index.
 
-If you're constantly downloading building new machines you should use the project's provided Dockerfile or Vagrantfile to launch an apt package caching proxy service. A Dockerfile and Vagrant file are provided for this in the root of the packer project:
+If you're constantly downloading building new machines you should use the project's provided Dockerfile or Vagrantfile to launch an apt package caching proxy service. A Dockerfile and Vagrant file is provided for this in the packer project:
 
 * [Dockerfile](https://github.com/subutai-io/packer/blob/master/cache/Dockerfile)
 * [Vagrantfile](https://github.com/subutai-io/packer/blob/master/cache/Vagrantfile) 
+
+#### Local CDN Cache Node
+
+This speeds up package downloads by locally caching them. Soon we'll have boxes for this as well but you can build your own using the directions here: https://github.com/subutai-io/gorjun/wiki/Nginx-cache
 
 ### Modal Hook Scripts
 
