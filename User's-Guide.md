@@ -15,7 +15,7 @@ These are for the traditional type-1 and type-2 hypervisors:
 | Hyper-V | thinking about it |
 | vSphere | thinking about it |
 
-Peers and resource hosts on cloud providers should be easily provisioned with Subutai Vagrant Boxes:
+Peers and resource hosts on cloud providers should be easily provisioned with Subutai Vagrant Boxes as well:
 
 | Cloud | Status |
 | ----- | ------ |
@@ -23,6 +23,7 @@ Peers and resource hosts on cloud providers should be easily provisioned with Su
 | OpenStack | planned |
 | AWS | planned |
 | Azure | thinking about it |
+| Digital Ocean | thinking about it |
 
 Configuration Overview
 ----------------------
