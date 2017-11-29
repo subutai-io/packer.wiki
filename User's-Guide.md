@@ -1,7 +1,9 @@
 **WARNING**: Work in progress! Please help! This document is more of a specification written as the user documentation. Looking for any comments or advice. Please post your suggestions here: https://github.com/subutai-io/packer/issues/1
 
-Supported Providers
+Provider Box Status
 -------------------
+
+These are for the traditional type-1 and type-2 hypervisors:
 
 | Hypervisor | Status |
 | -------- | ------ |
@@ -12,6 +14,8 @@ Supported Providers
 | Parallels | planned |
 | Hyper-V | thinking about it |
 | vSphere | thinking about it |
+
+Yah and this is important too.
 
 | Cloud | Status |
 | ----- | ------ |
