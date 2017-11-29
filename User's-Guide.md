@@ -1,4 +1,4 @@
-**WARNING**: Work in progress! Please help! This document is more of a specification written as the user documentation. Looking for any comments or advice. Please post your suggestions here: https://github.com/subutai-io/packer/issues/1
+**WARNING**: Disclaimer! Work in progress! Please help! This document is more of a specification written as the user documentation. Looking for any comments or advice. Please post your suggestions here: https://github.com/subutai-io/packer/issues/1
 
 Quick Start
 -----------
