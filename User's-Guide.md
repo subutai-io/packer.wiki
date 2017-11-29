@@ -1,13 +1,32 @@
-Overview
---------
+Configuration Overview
+----------------------
 
 The Packer generated Subutai Vagrant boxes use the following configuration sources to parameterize and control the box provisioning processes:
 
 1. **Smart Defaults**: default values for parameters based on the most common user use cases
-2. **User Overrides**: overrides specified by users in a subutai.yaml (next to Vagrantfile)
-3. **Env Overrides**: overrides provided when invoking vagrant commands
+2. **User Overrides**: overrides specified by users in a `subutai.yaml` file (next to the Vagrantfile)
+3. **Env Overrides**: overrides provided when invoking Vagrant commands
+
+Here's what a `subutai.yaml` file might look like:
+
+```yaml
+SUBUTAI_PEER: false
+SUBUTAI_ENV: dev
+ALLOW_INSECURE: true
+DESIRED_PORT: 19999
+SUBUTAI_CPU: 4
+SUBUTAI_RAM: 8192
+```
+
+Here's what an invocation of vagrant up might look like with environment overrides:
+
+```bash
+SUBUTAI_RAM=768 SUBUTAI_PEER=false vagrant up --provider libvirt
+```
 
 ### Parameters
+
+All parameters specified on the CLI are the same as those used in the `subutai.yaml` file. The parameters, defaults, data type, the current state of implementation with a short description are given in the table:
 
 | Name | Default | Type | State | Short Description |
 | ---- | ------- | ---- | ----- | ----------------- |
@@ -20,7 +39,7 @@ The Packer generated Subutai Vagrant boxes use the following configuration sourc
 | SUBUTAI_SNAP | null | path | in progress | path to executable hook or snap file to provision |
 | SUBUTAI_DESKTOP | false | bool | planned | installs peer with desktop, tray and p2p client |
 | SUBUTAI_MAN_TMPL | null | path | in progress | path to executable hook or management template to provision |
-| APT_PROXY_URL | null | url | in progress | alters apt configuration to use this apt proxy |
+| APT_PROXY_URL | null | URL | in progress | alters apt configuration to use this apt-proxy |
 
 
 ### Precedence and Authoritative Values
