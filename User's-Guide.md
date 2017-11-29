@@ -7,6 +7,29 @@ The boxes will be available soon (will ping on our Slack) on Vagrantcloud under 
 | subutai/private_nat | This creates a VM in a private natted network. (Recommended) |
 | subutai/public_lan | This creates a VM on the LAN using a bridge. |
 
+Quick start to have a peer in 3-10 minutes:
+
+```console
+vagrant init subutai/private_nat
+vagrant up
+```
+
+Follow directions it prints out to get on the console:
+
+```
+    default: 
+    default: SUCCESS: Your peer is up. Welcome to the Horde!
+    default: -----------------------------------------------
+    default: 
+    default: Next steps ...
+    default: Make sure Subutai's E2E Extension/Plugin is installed in your browser
+    default: Search for 'Subutai' in your browser's extension/plugin store to find it and install.
+    default: 
+    default: Console URL: https://localhost:19999
+    default: Default u/p: 'admin' / 'secret'
+    default: Vagrant ssh into box and change the 'subutai'/'ubuntai' user password!
+    default: If you forget the url above, just take a look in .vagrant/machines/default/virtualbox/console_port
+```
 
 Provider Box Status
 -------------------
