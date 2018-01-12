@@ -1,5 +1,9 @@
 **WARNING**: Disclaimer! Work in progress! Please help! This document is more of a specification written as the user documentation. Looking for any comments or advice. Please post your suggestions here: https://github.com/subutai-io/packer/issues/1
 
+**WARNING**: Probes network with 3 broadcast pings and arp table checks to make sure random mac addresses are unique on the network. This is used for the bridged interface.
+
+**WARNING**: The console URL printed out is **NOT** correct and needs to be fixed. Use the bridged interface URL instead.
+
 Quick Start
 -----------
 
