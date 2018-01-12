@@ -30,7 +30,7 @@ Follow the directions it prints out to get to the console:
     default: Make sure Subutai's E2E Extension/Plugin is installed in your browser
     default: Search for 'Subutai' in your browser's extension/plugin store to find it and install.
     default: 
-    default: Console URL: https://localhost:19999
+    default: Console URL: https://172.16.1.121:8443
     default: Default u/p: 'admin' / 'secret'
     default: Vagrant ssh into box and change the 'subutai'/'ubuntai' user password!
     default: If you forget the url above, just take a look in .vagrant/machines/default/virtualbox/console_port
