@@ -13,7 +13,7 @@ vagrant up
 This sets up a Subutai Peer using Ubuntu Xenial. If you prefer Debian instead just substitute `stretch` for the box name:
 
 ```console
-vagrant init --minimal subutai/xenial
+vagrant init --minimal subutai/stretch
 vagrant up
 ```
 
