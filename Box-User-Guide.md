@@ -2,6 +2,8 @@
 
 **WARNING**: Probes network with 3 broadcast pings and arp table checks to make sure random mac addresses are unique on the network. This is used for the bridged interface.
 
+
+
 Quick Start
 -----------
 
@@ -75,11 +77,11 @@ Configuration Overview
 The Packer generated Subutai Vagrant boxes use the following configuration sources to parameterize and control the box provisioning processes:
 
 1. **Smart Defaults**: default values for parameters based on the most common user use cases
-2. **Project Overrides**: overrides specified by projects in a `vagrant-subutai.yaml` file (next to the Vagrantfile)
-3. **User Overrides**: overrides specified by users in a `vagrant-subutai.yaml` file in the `$HOME/.vagrant-subutai` folder
+2. **Project Overrides**: overrides specified by projects in a `vagrant-subutai.yml` file (next to the Vagrantfile)
+3. **User Overrides**: overrides specified by users in a `vagrant-subutai.yml` file in the `$HOME/.vagrant-subutai` folder
 3. **Env Overrides**: overrides provided on the CLI when invoking Vagrant commands
 
-Here's what a `vagrant-subutai.yaml` file might look like:
+Here's what a `vagrant-subutai.yml` file might look like:
 
 ```yaml
 SUBUTAI_PEER: false
@@ -98,7 +100,7 @@ SUBUTAI_RAM=768 SUBUTAI_ENV=sysnet SUBUTAI_PEER=false vagrant up --provider libv
 
 ### Parameters
 
-All parameters specified on the CLI are the same as those used in the `vagrant-subutai.yaml` file. The parameters, defaults, data type, the current state of implementation with a short description are given in the table:
+All parameters specified on the CLI are the same as those used in the `vagrant-subutai.yml` file. The parameters, defaults, data type, the current state of implementation with a short description are given in the table:
 
 | Name | Default | Type | State | Short Description |
 | ---- | ------- | ---- | ----- | ----------------- |
@@ -117,9 +119,9 @@ Some of these may change. Nothing is guaranteed.
 
 ### Precedence and Use
 
-All parameters have smart defaults. These are automatically set in a hash on startup. Next, if present, a `vagrant-subutai.yaml` file is loaded from the project next to the Vagrantfile. Configuration parameters with non-null values override the smart defaults in the hash. Users can further override these values by specifying global overrides in their personal `$HOME/.vagrant-subutai/vagrant-subutai.yml` or by specifying per run overrides directly on the CLI when invoking the vagrant up command.
+All parameters have smart defaults. These are automatically set in a hash on startup. Next, if present, a `vagrant-subutai.yml` file is loaded from the project next to the Vagrantfile. Configuration parameters with non-null values override the smart defaults in the hash. Users can further override these values by specifying global overrides in their personal `$HOME/.vagrant-subutai/vagrant-subutai.yml` or by specifying per run overrides directly on the CLI when invoking the vagrant up command.
 
-Configuration by `vagrant-subutai.yaml` or from the CLI is great for automation, developers, testers and project contributor. It will most likely not be used by the most common users.
+Configuration by `vagrant-subutai.yml` or from the CLI is great for automation, developers, testers and project contributor. It will most likely not be used by the most common users.
 
 Some parameter values are only applied when performing the first `vagrant up` to build the machine. This is the case for parameters like the SUBUTAI_CPU, SUBUTAI_RAM, and SUBUTAI_ENV settings.  
 
@@ -176,15 +178,15 @@ newton:test akarasulu$ ls -l
 total 72
 -rw-r--r--  1 akarasulu  staff  79 Nov 29 05:03 Vagrantfile
 -rwxr-xr-x  1 akarasulu  staff  80 Nov 30 01:59 dev.sh
--rw-r--r--  1 akarasulu  staff  78 Nov 30 03:29 dev.yaml
+-rw-r--r--  1 akarasulu  staff  78 Nov 30 03:29 dev.yml
 -rwxr-xr-x  1 akarasulu  staff  80 Nov 29 10:49 master.sh
--rw-r--r--  1 akarasulu  staff  78 Nov 30 03:29 master.yaml
+-rw-r--r--  1 akarasulu  staff  78 Nov 30 03:29 master.yml
 -rwxr-xr-x  1 akarasulu  staff  80 Nov 30 03:29 prod.sh
--rw-r--r--  1 akarasulu  staff  78 Nov 30 03:29 prod.yaml
+-rw-r--r--  1 akarasulu  staff  78 Nov 30 03:29 prod.yml
 lrwxr-xr-x  1 akarasulu  staff   6 Nov 30 03:28 snap_hook.sh -> dev.sh
-lrwxr-xr-x  1 akarasulu  staff   8 Nov 30 03:29 subutai.yaml -> dev.yaml
+lrwxr-xr-x  1 akarasulu  staff   8 Nov 30 03:29 vagrant-subutai.yml -> dev.yml
 ```
 
-Nothing stops you from using snap_hook.sh as the actual builder script. That is you don't need to use the technique above. Notice I do the same thing with the subutai.yaml file, pointing it to the configuration I want to use. This is great for devops, ci, and testing.
+Nothing stops you from using snap_hook.sh as the actual builder script. That is you don't need to use the technique above. Notice I do the same thing with the subutai.yml file, pointing it to the configuration I want to use. This is great for devops, ci, and testing.
 
 **WARNING**: You must make sure the environment associated with the alternative snap or management package coincides with the SUBUTAI_ENV setting.
