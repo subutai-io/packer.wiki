@@ -6,11 +6,18 @@ Quick Start
 Quick start to have a Subutai Peer up in 3-10 minutes:
 
 ```console
-vagrant init subutai/private_nat
+vagrant init --minimal subutai/xenial
 vagrant up
 ```
 
-Follow directions it prints out to get on the console:
+This sets up a Subutai Peer using Ubuntu Xenial. If you prefer Debian instead just substitute `stretch` for the box name:
+
+```console
+vagrant init --minimal subutai/xenial
+vagrant up
+```
+
+Follow the directions it prints out to get to the console:
 
 ```console
     default: 
@@ -27,12 +34,12 @@ Follow directions it prints out to get on the console:
     default: If you forget the url above, just take a look in .vagrant/machines/default/virtualbox/console_port
 ```
 
-The boxes will be available soon (will ping on our Slack) on Vagrantcloud under the [Subutai Account](https://app.vagrantup.com/subutai). The two new boxes to arrive:
+The boxes will be generally available soon (will ping on our Slack) on Vagrantcloud under the [Subutai Account](https://app.vagrantup.com/subutai). The two new boxes to arrive:
 
 | Box | Description |
 | --- | ----------- |
-| subutai/private_nat | This creates a VM in a private natted network. (Recommended) |
-| subutai/public_lan | This creates a VM on the LAN using a bridge. |
+| subutai/xenial | This creates a VM based on Ubuntu Server 16.04.3. (Recommended) |
+| subutai/stretch | This creates a VM based on Debian 9.x. |
 
 
 Provider Box Status
