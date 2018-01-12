@@ -2,8 +2,6 @@
 
 **WARNING**: Probes network with 3 broadcast pings and arp table checks to make sure random mac addresses are unique on the network. This is used for the bridged interface.
 
-**WARNING**: The console URL printed out is **NOT** correct and needs to be fixed. Use the bridged interface URL instead.
-
 Quick Start
 -----------
 
