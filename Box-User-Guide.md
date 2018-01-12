@@ -77,7 +77,8 @@ Configuration Overview
 The Packer generated Subutai Vagrant boxes use the following configuration sources to parameterize and control the box provisioning processes:
 
 1. **Smart Defaults**: default values for parameters based on the most common user use cases
-2. **User Overrides**: overrides specified by users in a `vagrant-subutai.yaml` file (next to the Vagrantfile)
+2. **Project Overrides**: overrides specified by projects in a `vagrant-subutai.yaml` file (next to the Vagrantfile)
+3. **User Overrides**: overrides specified by users in a `vagrant-subutai.yaml` file in the `$HOME/.vagrant-subutai` folder
 3. **Env Overrides**: overrides provided on the CLI when invoking Vagrant commands
 
 Here's what a `vagrant-subutai.yaml` file might look like:
@@ -118,19 +119,19 @@ Some of these may change. Nothing is guaranteed.
 
 ### Precedence and Use
 
-All parameters have smart defaults. These are automatically set in a hash on startup. Next, if present, a `vagrant-subutai.yaml` file is loaded. Configuration parameters with non-null values override the smart defaults in the hash. Users can further override these values by specifying overrides on the CLI when invoking Vagrant commands.
+All parameters have smart defaults. These are automatically set in a hash on startup. Next, if present, a `vagrant-subutai.yaml` file is loaded from the project next to the Vagrantfile. Configuration parameters with non-null values override the smart defaults in the hash. Users can further override these values by specifying global overrides in their personal `$HOME/.vagrant-subutai/vagrant-subutai.yml` or by specifying per run overrides directly on the CLI when invoking the vagrant up command.
 
 Configuration by `vagrant-subutai.yaml` or from the CLI is great for automation, developers, testers and project contributor. It will most likely not be used by the most common users.
 
 Some parameter values are only applied when performing the first `vagrant up` to build the machine. This is the case for parameters like the SUBUTAI_CPU, SUBUTAI_RAM, and SUBUTAI_ENV settings.  
 
-Personal user settings can be placed in `~/.vagrant-subutai/vagrant-subutai.yml`. These values override values in the project's `vagrant-subutai.yml` but **NOT** the command line parameters. 
+Personal user settings can in `$HOME/.vagrant-subutai/vagrant-subutai.yml` override values used by all project's but command line run parameters override them. 
 
-So the precedence in ability to override first is as follows: 
+So the precedence to override from 'strongest' first to 'weaker' is as follows: 
 
-1. CLI Overrides
-2. Personal Overrides
-3. Project Values
+1. CLI Run Overrides
+2. Personal Global Overrides
+3. Per Project Settings
 4. Smart Defaults
 
 ### Slow Internet? 
