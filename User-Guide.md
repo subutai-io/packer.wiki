@@ -73,16 +73,16 @@ Configuration Overview
 The Packer generated Subutai Vagrant boxes use the following configuration sources to parameterize and control the box provisioning processes:
 
 1. **Smart Defaults**: default values for parameters based on the most common user use cases
-2. **User Overrides**: overrides specified by users in a `subutai.yaml` file (next to the Vagrantfile)
-3. **Env Overrides**: overrides provided when invoking Vagrant commands
+2. **User Overrides**: overrides specified by users in a `vagrant-subutai.yaml` file (next to the Vagrantfile)
+3. **Env Overrides**: overrides provided on the CLI when invoking Vagrant commands
 
-Here's what a `subutai.yaml` file might look like:
+Here's what a `vagrant-subutai.yaml` file might look like:
 
 ```yaml
 SUBUTAI_PEER: false
 SUBUTAI_ENV: dev
 ALLOW_INSECURE: true
-DESIRED_PORT: 19999
+DESIRED_CONSOLE_PORT: 19999
 SUBUTAI_CPU: 4
 SUBUTAI_RAM: 8192
 ```
@@ -90,34 +90,44 @@ SUBUTAI_RAM: 8192
 Here's what an invocation of vagrant up might look like with environment overrides:
 
 ```console
-SUBUTAI_RAM=768 SUBUTAI_PEER=false vagrant up --provider libvirt
+SUBUTAI_RAM=768 SUBUTAI_ENV=sysnet SUBUTAI_PEER=false vagrant up --provider libvirt
 ```
 
 ### Parameters
 
-All parameters specified on the CLI are the same as those used in the `subutai.yaml` file. The parameters, defaults, data type, the current state of implementation with a short description are given in the table:
+All parameters specified on the CLI are the same as those used in the `vagrant-subutai.yaml` file. The parameters, defaults, data type, the current state of implementation with a short description are given in the table:
 
 | Name | Default | Type | State | Short Description |
 | ---- | ------- | ---- | ----- | ----------------- |
-| DESIRED_PORT | 9999 | int | done | console port desired if available |
+| DESIRED_CONSOLE_PORT | 9999 | int | done | console port desired if available |
 | ALLOW_INSECURE | false | bool | done | allow insecure CDN downloads | 
 | SUBUTAI_ENV | prod | enum | done | Subutai environment to use: prod, master, dev |
 | SUBUTAI_PEER | true | bool | done | provision the management console (peer) |
 | SUBUTAI_RAM | 4096 (MB) | int | done | RAM memory assigned to the VM in MB |
 | SUBUTAI_CPU | 2 | int | done | virtual CPU's assign to the VM |
-| SUBUTAI_SNAP | null | path | in progress | path to executable hook or snap file to provision |
+| SUBUTAI_SNAP | null | path | done | path to executable hook or snap file to provision |
 | SUBUTAI_DESKTOP | false | bool | planned | installs peer with desktop, tray and p2p client |
-| SUBUTAI_MAN_TMPL | null | path | in progress | path to executable hook or management template to provision |
-| APT_PROXY_URL | null | URL | in progress | alters apt configuration to use this apt-proxy |
+| SUBUTAI_MAN_TMPL | null | path | done | path to executable hook or management template to provision |
+| APT_PROXY_URL | null | URL | done | alters apt configuration to use this apt-proxy |
 
+Some of these may change. Nothing is guaranteed.
 
 ### Precedence and Use
 
-All parameters have smart defaults. These are automatically set in a hash on startup. Next, if present, a `subutai.yaml` file is loaded. Configuration parameters with non-null values override the smart defaults in the hash. Users can further override these values by specifying overrides on the CLI when invoking Vagrant commands.
+All parameters have smart defaults. These are automatically set in a hash on startup. Next, if present, a `vagrant-subutai.yaml` file is loaded. Configuration parameters with non-null values override the smart defaults in the hash. Users can further override these values by specifying overrides on the CLI when invoking Vagrant commands.
 
-Configuration by `subutai.yaml` or from the CLI is great for automation, developers, testers and project contributor. It will most likely not be used by the most common users.
+Configuration by `vagrant-subutai.yaml` or from the CLI is great for automation, developers, testers and project contributor. It will most likely not be used by the most common users.
 
 Some parameter values are only applied when performing the first `vagrant up` to build the machine. This is the case for parameters like the SUBUTAI_CPU, SUBUTAI_RAM, and SUBUTAI_ENV settings.  
+
+Personal user settings can be placed in `~/.vagrant-subutai/vagrant-subutai.yml`. These values override values in the project's `vagrant-subutai.yml` but **NOT** the command line parameters. 
+
+So the precedence in ability to override first is as follows: 
+
+1. CLI Overrides
+2. Personal Overrides
+3. Project Values
+4. Smart Defaults
 
 ### Slow Internet? 
 
