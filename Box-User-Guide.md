@@ -34,11 +34,12 @@ Follow the directions it prints out to get to the console:
     default: 
     default: Console URL: https://172.16.1.121:8443
     default: Default u/p: 'admin' / 'secret'
-    default: Vagrant ssh into box and change the 'subutai'/'ubuntai' user password!
-    default: If you forget the url above, just take a look in .vagrant/machines/default/virtualbox/console_port
+    default: 
+    default: Vagrant ssh and change the default 'subutai'/'ubuntai' user password!
+    default: If you forget the url, just take a look in .vagrant/generated.yml
 ```
 
-The boxes will be generally available soon (will ping on our Slack) on Vagrantcloud under the [Subutai Account](https://app.vagrantup.com/subutai). The two new boxes to arrive:
+The boxes will be generally available soon (will ping on our Slack) on Vagrant Cloud under the [Subutai Account](https://app.vagrantup.com/subutai). The two new boxes:
 
 | Box | Description |
 | --- | ----------- |
