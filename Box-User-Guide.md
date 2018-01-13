@@ -115,6 +115,8 @@ All parameters specified on the CLI are the same as those used in the `vagrant-s
 | SUBUTAI_DESKTOP | false | bool | planned | installs peer with desktop, tray and p2p client |
 | SUBUTAI_MAN_TMPL | null | path | done | path to executable hook or management template to provision |
 | APT_PROXY_URL | null | URL | done | alters apt configuration to use this apt-proxy |
+| PROVISION | true | bool | done | enables or disables Subutai provisioning (including snap) |
+| BRIDGE | null | string | done | sets the name of the bridge interface to use on local hypervisor host |
 
 Some of these may change. Nothing is guaranteed.
 
