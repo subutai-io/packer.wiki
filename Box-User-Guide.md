@@ -139,6 +139,38 @@ So the precedence to override from 'strongest' first to 'weaker' is as follows:
 3. Per Project Settings
 4. Smart Defaults
 
+### Use Case
+
+I hate to hardcode anything and want to always maximize usability.
+
+#### Passwords and SSH Keys
+
+I never hardcode things like passwords and keys. I keep them in my personal configuration to override existing values. So here's what the contents of my `$HOME/.vagrant-subutai/vagrant-subutai.yml` looks like:
+
+```
+PASSWORD_OVERRIDE: 'secret'
+AUTHORIZED_KEYS: '/Users/jdoe/.ssh/authorized_keys'
+BRIDGE: 'en0: Ethernet 1'
+APT_PROXY_URL: 'http://apt:3142'
+PROVISION: 'false'
+```
+
+**NOTE**: This is on my Mac, so these values will be different on Linux or Windows.
+
+#### No More Annoying Bridge Questions
+
+You'll notice that I also specified a **BRIDGE** value for the interface bridge device I want to use on my machine. This way Vagrant stops annoying me with the question about which bridge interface I want to use.
+
+#### Provisioning
+
+Sometimes I uses these VM's for things **NOT** related to Subutai. So I just don't bother provisioning anything more than the OS. Later on if I need to I can always change this value for the project and just re-provision using:
+
+`vagrant provision`
+
+#### Performance
+
+I've got my own APT proxy cache so I have the **APT_PROXY_URL** variable set. I also have a CDN cache node but I just put that into DNS so I don't have to specify anything. Installations are fast, I feel good.
+
 ### Slow Internet? 
 
 #### Use a caching apt proxy!
