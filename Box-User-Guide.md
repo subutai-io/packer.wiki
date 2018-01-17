@@ -147,7 +147,7 @@ I hate to hardcode anything and want to always maximize usability.
 
 I never hardcode things like passwords and keys. I keep them in my personal configuration to override existing values. So here's what the contents of my `$HOME/.vagrant-subutai/vagrant-subutai.yml` looks like:
 
-```
+```yaml
 PASSWORD_OVERRIDE: 'secret'
 AUTHORIZED_KEYS: '/Users/jdoe/.ssh/authorized_keys'
 BRIDGE: 'en0: Ethernet 1'
