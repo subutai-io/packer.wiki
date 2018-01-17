@@ -224,6 +224,6 @@ lrwxr-xr-x  1 akarasulu  staff   6 Nov 30 03:28 snap_hook.sh -> dev.sh
 lrwxr-xr-x  1 akarasulu  staff   8 Nov 30 03:29 vagrant-subutai.yml -> dev.yml
 ```
 
-Nothing stops you from using snap_hook.sh as the actual builder script. That is you don't need to use the technique above. Notice I do the same thing with the subutai.yml file, pointing it to the configuration I want to use. This is great for devops, ci, and testing.
+Nothing stops you from using snap_hook.sh as the actual builder script. That is you don't need to use the technique above. Notice I do the same thing with the vagrant-subutai.yml file, pointing it to the configuration I want to use. This is great for devops, ci, and testing.
 
 **WARNING**: You must make sure the environment associated with the alternative snap or management package coincides with the SUBUTAI_ENV setting.
