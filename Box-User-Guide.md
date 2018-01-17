@@ -116,6 +116,8 @@ All parameters specified on the CLI are the same as those used in the `vagrant-s
 | SUBUTAI_MAN_TMPL | null | path | done | path to executable hook or management template to provision |
 | APT_PROXY_URL | null | URL | done | alters apt configuration to use this apt-proxy |
 | PROVISION | true | bool | done | enables or disables Subutai provisioning (including snap) |
+| PASSWORD_OVERRIDE | null | string | done | overrides the `subutai` user's password, root is not effected |
+| AUTHORIZED_KEYS | null | path | done | appends (file specified by path value) contents to `subutai` and `root` user's `.ssh/authorized_keys` files |
 | BRIDGE | null | string | done | sets the name of the bridge interface to use on local hypervisor host |
 
 Some of these may change. Nothing is guaranteed.
