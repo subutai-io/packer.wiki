@@ -123,6 +123,7 @@ All parameters specified on the CLI are the same as those used in the `vagrant-s
 | PASSWORD_OVERRIDE | null | string | done | overrides the `subutai` user's password, root is not effected |
 | AUTHORIZED_KEYS | null | path | done | appends (file specified by path value) contents to `subutai` and `root` user's `.ssh/authorized_keys` files |
 | BRIDGE | null | string | done | sets the name of the bridge interface to use on local hypervisor host |
+| DISK_SIZE | 100 | int | done | sets the size of the VM disks in unit gb |
 
 Some of these may change. Nothing is guaranteed.
 
