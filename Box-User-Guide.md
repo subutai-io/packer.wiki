@@ -90,7 +90,7 @@ Here's what a `vagrant-subutai.yml` file might look like:
 
 ```yaml
 SUBUTAI_PEER: false
-SUBUTAI_ENV: dev
+SUBUTAI_ENV: 'dev'
 ALLOW_INSECURE: true
 DESIRED_CONSOLE_PORT: 19999
 SUBUTAI_CPU: 4
