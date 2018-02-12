@@ -157,7 +157,7 @@ PASSWORD_OVERRIDE: 'secret'
 AUTHORIZED_KEYS: '/Users/jdoe/.ssh/authorized_keys'
 BRIDGE: 'en0: Ethernet 1'
 APT_PROXY_URL: 'http://apt:3142'
-PROVISION: 'false'
+PROVISION: false
 ```
 
 **NOTE**: This is on my Mac, so these values will be different on Linux or Windows.
