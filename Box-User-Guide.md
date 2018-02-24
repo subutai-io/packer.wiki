@@ -95,6 +95,7 @@ ALLOW_INSECURE: true
 DESIRED_CONSOLE_PORT: 19999
 SUBUTAI_CPU: 4
 SUBUTAI_RAM: 8192
+DISK_SIZE: 100
 ```
 
 Here's what an invocation of vagrant up might look like with environment overrides:
