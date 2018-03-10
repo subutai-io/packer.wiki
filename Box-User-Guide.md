@@ -101,7 +101,7 @@ DISK_SIZE: 100
 Here's what an invocation of vagrant up might look like with environment overrides:
 
 ```console
-SUBUTAI_RAM=768 SUBUTAI_ENV=sysnet SUBUTAI_PEER=false vagrant up --provider libvirt
+SUBUTAI_RAM=768 SUBUTAI_PEER=false SUBUTAI_ENV=sysnet vagrant up --provider libvirt
 ```
 
 ### Parameters
