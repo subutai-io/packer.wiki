@@ -10,18 +10,18 @@ Quick Start
 Quick start to have a Subutai Peer up in 3-10 minutes:
 
 ```console
-vagrant init --minimal subutai/xenial
 vagrant plugin install vagrant-subutai
 vagrant plugin install vagrant-vbguest
+vagrant init --minimal subutai/xenial
 vagrant up
 ```
 
 This sets up a Subutai Peer using Ubuntu Xenial. If you prefer Debian instead just substitute `stretch` for the box name:
 
 ```console
-vagrant init --minimal subutai/stretch
 vagrant plugin install vagrant-subutai
 vagrant plugin install vagrant-vbguest
+vagrant init --minimal subutai/stretch
 vagrant up
 ```
 
