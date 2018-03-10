@@ -33,7 +33,7 @@ The Subutai Vagrant Plugin will expose Subutai CLI operations (and other conveni
 vagrant subutai import management
 vagrant subutai start apache-con
 vagrant subutai tunnel add localhost
-vagrant subutai register peer http://hub.subut.ai mypeer mypass
+vagrant subutai register peer http://bazaar.subutai.io mypeer mypass
 vagrant subutai register rh http://mypeer mypass
 ``` 
 

@@ -191,7 +191,7 @@ If you're constantly downloading building new machines you should use the projec
 
 This speeds up package downloads by locally caching them. 
 
-We have a Subutai Templates for all environments on the Hub. If you have a Subutai Peer setup on your LAN, you can `subutai import` the template you need and expose port 8338. You'll need to setup local DNS to point the relevant CDN environment domain names to it:
+We have a Subutai Templates for all environments on the Bazaar. If you have a Subutai Peer setup on your LAN, you can `subutai import` the template you need and expose port 8338. You'll need to setup local DNS to point the relevant CDN environment domain names to it:
 
 ```
 subutai[-${env}] import cdn-cache
