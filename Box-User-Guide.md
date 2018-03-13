@@ -72,4 +72,4 @@ Peers and resource hosts on cloud providers should be easily provisioned with Su
 | Azure | thinking about it |
 | Digital Ocean | thinking about it |
 
-See the [Vagrant Subutai Plugin Wiki](https://github.com/subutai-io/vagrant/wiki) for more information on controlling these boxes.
+See the [Vagrant Subutai Plugin Wiki](https://github.com/subutai-io/vagrant/wiki) for more information on configuration parameters and how to control the provisioning of these boxes. The Vagrant Subutai Plugin and these boxes work in conjunction.
