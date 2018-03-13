@@ -126,6 +126,11 @@ All parameters specified on the CLI are the same as those used in the `vagrant-s
 | BRIDGE | null | string | done | sets the name of the bridge interface to use on local hypervisor host |
 | DISK_SIZE | 100 | int | done | sets the size of the VM disks in unit gb |
 | SUBUTAI_ENV_TYPE | null | string | done | sets the Blueprint Provisioning mode (`bazaar` or `peer`) | 
+| SUBUTAI_NAME | My Peer | string | done | sets the PeerOS name |
+| SUBUTAI_SCOPE | Public | string | done | sets the PeerOS scope (`Public` or  `Private`) |
+| SUBUTAI_USERNAME | null | string | done | The PeerOS username |
+| SUBUTAI_PASSWORD | null | string | done | The PeerOS password |
+| USER_VARIABLES | {} | JSON Object | done | sets the Subutai.json user-variables Ex: `{"environmentName": "My Environment"}` |
 
 Some of these may change. Nothing is guaranteed.
 
