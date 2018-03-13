@@ -130,9 +130,9 @@ All parameters specified on the CLI are the same as those used in the `vagrant-s
 | SUBUTAI_SCOPE | Public | string | done | sets the PeerOS scope (`Public` or  `Private`) |
 | SUBUTAI_USERNAME | null | string | done | The PeerOS username |
 | SUBUTAI_PASSWORD | null | string | done | The PeerOS password |
-| USER_VARIABLES | null | done | sets the Subutai.json user-variables Ex: `{"environmentName": "My Environment"}` |
-| BAZAAR_EMAIL | null | done | sets the Bazaar email |
-| BAZAAR_PASSWORD | null | done | sets the Bazaar password |
+| USER_VARIABLES | null | JSON Object | done | sets the Subutai.json user-variables Ex: `{"environmentName": "My Environment"}` |
+| BAZAAR_EMAIL | null | string | done | sets the Bazaar email |
+| BAZAAR_PASSWORD | null | string | done | sets the Bazaar password |
 
 Some of these may change. Nothing is guaranteed.
 
