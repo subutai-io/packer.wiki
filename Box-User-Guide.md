@@ -125,14 +125,16 @@ All parameters specified on the CLI are the same as those used in the `vagrant-s
 | AUTHORIZED_KEYS | null | path | done | appends (file specified by path value) contents to `subutai` and `root` user's `.ssh/authorized_keys` files |
 | BRIDGE | null | string | done | sets the name of the bridge interface to use on local hypervisor host |
 | DISK_SIZE | 100 | int | done | sets the size of the VM disks in unit gb |
-| SUBUTAI_ENV_TYPE | null | string | done | sets the Blueprint Provisioning mode (`bazaar` or `peer`) | 
-| SUBUTAI_NAME | My Peer | string | done | sets the PeerOS name |
-| SUBUTAI_SCOPE | Public | string | done | sets the PeerOS scope (`Public` or  `Private`) |
-| SUBUTAI_USERNAME | null | string | done | The PeerOS username |
-| SUBUTAI_PASSWORD | null | string | done | The PeerOS password |
-| USER_VARIABLES | null | JSON Object | done | sets the Subutai.json user-variables Ex: `{"environmentName": "My Environment"}` |
-| BAZAAR_EMAIL | null | string | done | sets the Bazaar email |
-| BAZAAR_PASSWORD | null | string | done | sets the Bazaar password |
+| SUBUTAI_ENV_TYPE | null | string | done | Blueprint Provisioning environment type (`bazaar` or `peer`) | 
+| SUBUTAI_NAME | My Peer | string | done | sets the name of the peer  |
+| SUBUTAI_SCOPE | Public | string | done | sets the peer's scope (`Public` or  `Private`) |
+| SUBUTAI_USERNAME | `admin` | string | done | the name of the peer console user with admin rights |
+| SUBUTAI_PASSWORD | null | string | done | the password of the peer console user with admin rights |
+| USER_VARIABLES | null | JSON Object | done | sets the Blueprint's user-variables Ex: `{"environmentName": "My Environment"}` |
+| BAZAAR_EMAIL | null | string | done | the email identity of the Bazaar user to register the peer under |
+| BAZAAR_PASSWORD | null | string | done | the password of the Bazaar user |
+
+**NOTE**: the console `admin` user password needs to be set to something other than `secret`
 
 Some of these may change. Nothing is guaranteed.
 
