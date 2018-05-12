@@ -55,11 +55,11 @@ These are for the traditional type-1 and type-2 hypervisors:
 | Hypervisor | Status |
 | -------- | ------ |
 | VirtualBox | done |
-| VMware-Fusion | planned |
-| VMware-Desktop | planned |
-| QEMU (libvirt) | planned |
-| Parallels | planned |
-| Hyper-V | thinking about it |
+| VMware-Fusion | done |
+| VMware-Desktop | done |
+| QEMU (libvirt) | done |
+| Parallels | done |
+| Hyper-V | in progress |
 | vSphere | thinking about it |
 
 Peers and resource hosts on cloud providers should be easily provisioned with Subutai Vagrant Boxes as well:
