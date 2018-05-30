@@ -59,7 +59,7 @@ These are for the traditional type-1 and type-2 hypervisors:
 | VMware-Desktop | done |
 | QEMU (libvirt) | done |
 | Parallels | done |
-| Hyper-V | in progress |
+| Hyper-V | done |
 | vSphere | thinking about it |
 
 Peers and resource hosts on cloud providers should be easily provisioned with Subutai Vagrant Boxes as well:
