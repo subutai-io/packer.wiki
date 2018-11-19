@@ -12,12 +12,12 @@ vagrant init --minimal subutai/stretch
 vagrant up
 ```
 
-This sets up a Subutai Peer using Debian Stretch. If you prefer Ubuntu instead just substitute `xenial` for the box name:
+This sets up a Subutai Peer using Debian Stretch. 
 
 ```console
 vagrant plugin install vagrant-subutai
 vagrant plugin install vagrant-vbguest
-vagrant init --minimal subutai/xenial
+vagrant init --minimal subutai/stretch
 vagrant up
 ```
 
@@ -44,7 +44,6 @@ The boxes will be generally available soon (will ping on our Slack) on Vagrant C
 | Box | Description |
 | --- | ----------- |
 | subutai/stretch | This creates a VM based on Debian 9.x. (Recommended) | 
-| subutai/xenial | This creates a VM based on Ubuntu Server 16.04.3. |
 
 
 Provider Box Status
