@@ -1,6 +1,6 @@
 # Getting Started: Maintainers and Sysadmins
 
-Maintainers will maintain and make changes to boxes. Sysadmins will want to automate box generation: **YES**, using other virtual machines to build the virtual machine templates this project's code outputs. Both need to understand what tools and environments are required.
+Maintainers will make changes to boxes. Sysadmins will want to automate box generation: use other virtual machines to build the virtual machine templates this project's code outputs. Both need to understand what tools and environments are required.
 
 ## Required Tools
 
@@ -20,8 +20,6 @@ Various hypervisors are obviously needed to build boxes for them. The two primar
 The others are gravy. The next tier of nice to have hypervisors we're considering are documented on the [Provider Box Status](https://github.com/subutai-io/packer/wiki/Box-User-Guide#provider-box-status) section of the Box User Guide.
 
 Not every hypervisor is available on every OS. Sometimes one hypervisor gets in the way of another on the same OS: i.e. KVM and VirtualBox. Some hypervisors are simple desktop hypervisors (VirtualBox, VMWare Desktop, Parallels) and some are associated with environments (KVM/Libvirt, Xen, AWS EC2).
-
-**YES** these tools, Packer and Vagrant, can also be used to build boxes for Cloud environments. There are [Packer Builders](https://www.packer.io/docs/builders/index.html) and [Vagrant Providers](https://www.vagrantup.com/docs/providers/) for them. Sometimes Packer builds boxes for environments where the environment is used to create and run the virtual machine instead of Vagrant.
 
 ### Subutai Vagrant Provider vs. Subutai Vagrant Plugin
 
